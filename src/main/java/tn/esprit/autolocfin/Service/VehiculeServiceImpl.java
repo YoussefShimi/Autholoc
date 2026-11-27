@@ -1,10 +1,13 @@
 package tn.esprit.autolocfin.Service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import tn.esprit.autolocfin.Entities.Vehicule;
+import tn.esprit.autolocfin.Entities.statutReservation;
 import tn.esprit.autolocfin.repositories.VehiculeRepository;
 
+import java.util.Formatter;
 import java.util.List;
 
 @Service
@@ -41,5 +44,17 @@ public class VehiculeServiceImpl implements IVehiculeService{
     @Override
     public List<Vehicule> ajouterListe(List<Vehicule> Vehicules) {
         return rrep.saveAll(Vehicules);
+    }
+
+    @Override
+    public List<String> modelesVehiculesReservationsTerminees() {
+        return rrep.findModelesByStatut(statutReservation.TERMINEE);
+    }
+
+    @Scheduled(fixedRate = 18000)
+    public void afficherModelesReservationsTerminees() {
+        List<String> modeles = modelesVehiculesReservationsTerminees();
+        Formatter system = null;
+        System.out.println("liste des modeles"+modeles);
     }
 }

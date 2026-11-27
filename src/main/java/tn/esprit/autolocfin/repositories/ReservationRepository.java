@@ -15,4 +15,5 @@ public interface ReservationRepository extends JpaRepository<Reservation,Long> {
     Reservation findByDateDebutGreaterThan (LocalDate date);// methode keyword greaterthan
 
     List<Reservation> findByDateFinBetweenAndStatut(LocalDate dateFinAfter, LocalDate dateFinBefore, statutReservation s);
+    Reservation findByDateDebut (LocalDate d);
 }

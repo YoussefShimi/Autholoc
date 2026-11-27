@@ -2,6 +2,7 @@ package tn.esprit.autolocfin.Service;
 
 import tn.esprit.autolocfin.Entities.Contrat;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IContratService {
@@ -16,4 +17,6 @@ public interface IContratService {
     Contrat ContratparId(Long idContrat);
 
     List<Contrat> ajouterListe(List<Contrat> Contrats);
+    Contrat ajoutContrat (Contrat c, LocalDate debut);
+
 }

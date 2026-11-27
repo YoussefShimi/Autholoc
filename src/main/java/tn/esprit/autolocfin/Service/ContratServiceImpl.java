@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import tn.esprit.autolocfin.Entities.Contrat;
 import tn.esprit.autolocfin.repositories.ContratRepository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -41,5 +42,10 @@ public class ContratServiceImpl implements IContratService{
     @Override
     public List<Contrat> ajouterListe(List<Contrat> Contrats) {
         return rrep.saveAll(Contrats);
+    }
+
+    @Override
+    public Contrat ajoutContrat(Contrat c, LocalDate debut) {
+        return null;
     }
 }

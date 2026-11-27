@@ -1,5 +1,6 @@
 package tn.esprit.autolocfin.Service;
 
+import tn.esprit.autolocfin.Entities.Contrat;
 import tn.esprit.autolocfin.Entities.Reservation;
 import tn.esprit.autolocfin.Entities.statutReservation;
 
@@ -24,4 +25,7 @@ public interface IResevationService {
     List<Reservation> selectByFinEtStatus(LocalDate debut,
                                           LocalDate fin,
                                           statutReservation s);
+
+    Contrat ajouterContrat(Contrat c, LocalDate debut);
+    List<String> modelesVehiculesReservationsTerminees();
 }

@@ -1,5 +1,6 @@
 package tn.esprit.autolocfin.Service;
 
+import tn.esprit.autolocfin.Entities.Equipement;
 import tn.esprit.autolocfin.Entities.Vehicule;
 
 import java.util.List;
@@ -16,4 +17,8 @@ public interface IVehiculeService {
     Vehicule VehiculeparId(Long idVehicule);
 
     List<Vehicule> ajouterListe(List<Vehicule> Vehicules);
+
+    List<String> modelesVehiculesReservationsTerminees();
+
+
 }
